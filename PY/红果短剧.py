@@ -60,19 +60,28 @@ class _PureAES128:
     """纯 Python AES-128，供无 pycryptodome/cryptography 的壳使用。"""
 
     _S = (
-        99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,
-        173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,
-        4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,
-        179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,
-        77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,
-        210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,
-        238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,
-        109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,
-        75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,
-        217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,
-        187,22
+        99, 124, 119, 123, 242, 107, 111, 197, 48, 1, 103, 43, 254, 215, 171, 118, 202, 130, 201, 125, 250, 89, 71, 240,
+        173, 212, 162, 175, 156, 164, 114, 192, 183, 253, 147, 38, 54, 63, 247, 204, 52, 165, 229, 241, 113, 216, 49,
+        21,
+        4, 199, 35, 195, 24, 150, 5, 154, 7, 18, 128, 226, 235, 39, 178, 117, 9, 131, 44, 26, 27, 110, 90, 160, 82, 59,
+        214,
+        179, 41, 227, 47, 132, 83, 209, 0, 237, 32, 252, 177, 91, 106, 203, 190, 57, 74, 76, 88, 207, 208, 239, 170,
+        251, 67,
+        77, 51, 133, 69, 249, 2, 127, 80, 60, 159, 168, 81, 163, 64, 143, 146, 157, 56, 245, 188, 182, 218, 33, 16, 255,
+        243,
+        210, 205, 12, 19, 236, 95, 151, 68, 23, 196, 167, 126, 61, 100, 93, 25, 115, 96, 129, 79, 220, 34, 42, 144, 136,
+        70,
+        238, 184, 20, 222, 94, 11, 219, 224, 50, 58, 10, 73, 6, 36, 92, 194, 211, 172, 98, 145, 149, 228, 121, 231, 200,
+        55,
+        109, 141, 213, 78, 169, 108, 86, 244, 234, 101, 122, 174, 8, 186, 120, 37, 46, 28, 166, 180, 198, 232, 221, 116,
+        31,
+        75, 189, 139, 138, 112, 62, 181, 102, 72, 3, 246, 14, 97, 53, 87, 185, 134, 193, 29, 158, 225, 248, 152, 17,
+        105,
+        217, 142, 148, 155, 30, 135, 233, 206, 85, 40, 223, 140, 161, 137, 13, 191, 230, 66, 104, 65, 153, 45, 15, 176,
+        84,
+        187, 22
     )
-    _RCON = (0x00,0x01,0x02,0x04,0x08,0x10,0x20,0x40,0x80,0x1B,0x36)
+    _RCON = (0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1B, 0x36)
 
     def __init__(self, key: bytes):
         if len(key) != 16:
@@ -103,7 +112,7 @@ class _PureAES128:
         for rnd in range(1, 10):
             s = [self._S[b] for b in s]
             s = [s[0], s[5], s[10], s[15], s[4], s[9], s[14], s[3],
-                 s[8], s[13], s[2], s[7], s[12], s[1], s[6], s[11]]
+                s[8], s[13], s[2], s[7], s[12], s[1], s[6], s[11]]
             for c in range(4):
                 i = c * 4
                 a, b, c0, d = s[i], s[i + 1], s[i + 2], s[i + 3]
@@ -119,7 +128,7 @@ class _PureAES128:
                 s[i] ^= rk[off + i]
         s = [self._S[b] for b in s]
         s = [s[0], s[5], s[10], s[15], s[4], s[9], s[14], s[3],
-             s[8], s[13], s[2], s[7], s[12], s[1], s[6], s[11]]
+            s[8], s[13], s[2], s[7], s[12], s[1], s[6], s[11]]
         for i in range(16):
             s[i] ^= rk[160 + i]
         return bytes(s)
@@ -143,7 +152,7 @@ class _PureAES128:
             s[i] ^= rk[160 + i]
         for rnd in range(9, 0, -1):
             s = [s[0], s[13], s[10], s[7], s[4], s[1], s[14], s[11],
-                 s[8], s[5], s[2], s[15], s[12], s[9], s[6], s[3]]
+                s[8], s[5], s[2], s[15], s[12], s[9], s[6], s[3]]
             s = [self._SI[b] for b in s]
             off = rnd * 16
             for i in range(16):
@@ -156,7 +165,7 @@ class _PureAES128:
                 s[i + 2] = mul(a, 0x0D) ^ mul(b, 0x09) ^ mul(c0, 0x0E) ^ mul(d, 0x0B)
                 s[i + 3] = mul(a, 0x0B) ^ mul(b, 0x0D) ^ mul(c0, 0x09) ^ mul(d, 0x0E)
         s = [s[0], s[13], s[10], s[7], s[4], s[1], s[14], s[11],
-             s[8], s[5], s[2], s[15], s[12], s[9], s[6], s[3]]
+            s[8], s[5], s[2], s[15], s[12], s[9], s[6], s[3]]
         s = [self._SI[b] for b in s]
         for i in range(16):
             s[i] ^= rk[i]
@@ -189,7 +198,7 @@ def _pure_cbc_decrypt(key: bytes, iv: bytes, data: bytes) -> bytes:
     if not data:
         return b""
     if len(data) % 16:
-        data = data[: len(data) - (len(data) % 16)]
+        data = data[:len(data) - (len(data) % 16)]
     aes = _PureAES128(key)
     prev = (iv[:16] if len(iv) >= 16 else iv).ljust(16, b"\0")
     out = bytearray()
@@ -253,14 +262,19 @@ def _hg_valid_episode_id(value: Any) -> bool:
 # 红果每集视频模型按清晰度返回多条独立线路（360/480/540/720/1080/2160），
 # 每条带 main_url + backup_url 双 CDN 与独立加密材料。这里把清晰度作为
 # TVBox 多线路暴露；内封音/视轨在解密 _rewrite_moov 时天然全部保留。
-# 破壳版只保留「超清」(1080) 与「流畅」(480) 两条线路：超清在前，流畅做兜底。
-# 其余档位不再暴露，详情与取流都按这两档收口，减少线路数与选档开销。
 _HG_QUALITY_LINES = (
+    ("2160", "4K"),
     ("1080", "超清"),
-    ("480",  "流畅"),
+    ("720", "高清"),
+    ("540", "标准"),
+    ("480", "流畅"),
+    ("360", "极速"),
 )
 _QUALITY_LINE_NAME_TO_Q = {
-    "超清": "1080", "流畅": "480", "1080": "1080", "480": "480",
+    "4K": "2160", "4k": "2160", "2160": "2160",
+    "超清": "1080", "高清": "720", "标准": "540",
+    "流畅": "480", "极速": "360", "1080": "1080", "720": "720",
+    "540": "540", "480": "480", "360": "360",
 }
 
 # ---- 壳子自适应: 多季剧两套输出 ----
@@ -304,7 +318,7 @@ def _hg_is_peekpro() -> bool:
             pass
     # 命中这些壳才降级; 其余(主要是 LookPro)给完整「季·画质」线路。
     compact_shells = ("fongmi", "tvbox", "catvod", "影视仓", "ok影视",
-                      "peekpro", "t4_local_script_sources")
+        "peekpro", "t4_local_script_sources")
     lows = [p.lower() for p in probes]
     hit = not any(k in low for low in lows for k in compact_shells)
     _HG_SHELL_LAYOUT_CACHE = hit
@@ -385,7 +399,7 @@ def _hg_redact(value: Any) -> str:
 
 
 def _hg_stream_log(vid: str, quality: str, chan: str, ms: float, mb: float,
-                   ok: bool = True, err: str = "") -> None:
+    ok: bool = True, err: str = "") -> None:
     """记一条取流事件到内存环形日志(不落盘)。"""
     try:
         with _HG_STREAM_LOG_LOCK:
@@ -396,7 +410,7 @@ def _hg_stream_log(vid: str, quality: str, chan: str, ms: float, mb: float,
                 "ms": int(ms), "mb": round(float(mb or 0.0), 2),
                 "ok": bool(ok), "err": _hg_redact(err)[:120],
             })
-            del _HG_STREAM_LOG[:-_HG_STREAM_LOG_MAX]
+            del _HG_STREAM_LOG [:-_HG_STREAM_LOG_MAX]
     except Exception:
         pass
 
@@ -453,18 +467,18 @@ def _hg_legacy_cache_purge() -> None:
 #       下面的实现与 Hiker 版 JS 逐字节一致（同输入同随机数下 x-ladon / x-argus
 #       完全相等），因此同一份签名在 TVBox 的 Chaquopy 里也能直接用。
 # =============================================================================
-_DM_ENABLED = True          # 总开关：关掉则 playerContent 不再挂弹幕
+_DM_ENABLED = True  # 总开关：关掉则 playerContent 不再挂弹幕
 _DM_HOST = "api5-normal-lq.fqnovel.com"
-_DM_WINDOW_MS = 30000       # 每个取数窗口（毫秒）
-_DM_MAX_WINDOWS = 20        # 最多取 20 个窗口（约 10 分钟，覆盖短剧整集）
-_DM_TTL = 1800              # 弹幕缓存有效期（秒，只用于取到内容的成功结果）
-_DM_FAIL_TTL = 45          # 取失败的结果只压 45 秒，绝不把一次失败锁死半小时
-_DM_MIN_GAP = 0.28         # 两次弹幕请求之间的最小间隔（秒），削峰防接口限流
-_DM_PAGE_WORKERS = 2       # 每批并发的取数窗口数，降低瞬时并发
-_DM_RETRY_DELAY = 6.0      # 撞上限流后隔多久再补一次
-_DM_WAIT = 18               # 弹幕路由最多等取数完成多少秒
-_DM_IN_PLAYER = "list"      # playerContent 里 danmaku 字段形态: list / url / off
-_DM_PUSH_LOCAL = True       # 额外用壳的 127.0.0.1:9978/action 推一次（老壳兜底）
+_DM_WINDOW_MS = 30000  # 每个取数窗口（毫秒）
+_DM_MAX_WINDOWS = 20  # 最多取 20 个窗口（约 10 分钟，覆盖短剧整集）
+_DM_TTL = 1800  # 弹幕缓存有效期（秒，只用于取到内容的成功结果）
+_DM_FAIL_TTL = 45  # 取失败的结果只压 45 秒，绝不把一次失败锁死半小时
+_DM_MIN_GAP = 0.28  # 两次弹幕请求之间的最小间隔（秒），削峰防接口限流
+_DM_PAGE_WORKERS = 2  # 每批并发的取数窗口数，降低瞬时并发
+_DM_RETRY_DELAY = 6.0  # 撞上限流后隔多久再补一次
+_DM_WAIT = 18  # 弹幕路由最多等取数完成多少秒
+_DM_IN_PLAYER = "list"  # playerContent 里 danmaku 字段形态: list / url / off
+_DM_PUSH_LOCAL = True  # 额外用壳的 127.0.0.1:9978/action 推一次（老壳兜底）
 _DM_SID_MAP: dict[str, str] = {}
 _DM_CACHE: dict[str, dict[str, Any]] = {}
 _DM_EVENTS: dict[str, threading.Event] = {}
@@ -491,7 +505,7 @@ _DM_U32 = 0xFFFFFFFF
 
 # ---------------------------- SM3 ----------------------------
 _DM_SM3_IV = (0x7380166F, 0x4914B2B9, 0x172442D7, 0xDA8A0600,
-              0xA96F30BC, 0x163138AA, 0xE38DEE4D, 0xB0FB0E4E)
+    0xA96F30BC, 0x163138AA, 0xE38DEE4D, 0xB0FB0E4E)
 
 
 def _dm_rotl32(a: int, k: int) -> int:
@@ -503,11 +517,11 @@ def _dm_rotl32(a: int, k: int) -> int:
 
 def _dm_sm3_cf(v: list, bl: bytes, off: int) -> list:
     w = [((bl[off + i * 4] << 24) | (bl[off + i * 4 + 1] << 16) |
-          (bl[off + i * 4 + 2] << 8) | bl[off + i * 4 + 3]) & _DM_U32 for i in range(16)]
+        (bl[off + i * 4 + 2] << 8) | bl[off + i * 4 + 3]) & _DM_U32 for i in range(16)]
     for j in range(16, 68):
         xj = (w[j - 16] ^ w[j - 9] ^ _dm_rotl32(w[j - 3], 15)) & _DM_U32
         w.append((xj ^ _dm_rotl32(xj, 15) ^ _dm_rotl32(xj, 23) ^
-                  _dm_rotl32(w[j - 13], 7) ^ w[j - 6]) & _DM_U32)
+            _dm_rotl32(w[j - 13], 7) ^ w[j - 6]) & _DM_U32)
     w1 = [(w[j] ^ w[j + 4]) & _DM_U32 for j in range(64)]
     a, b, c, d, e, f, g, h = v
     for j in range(64):
@@ -525,7 +539,7 @@ def _dm_sm3_cf(v: list, bl: bytes, off: int) -> list:
         d, c, b, a = c, _dm_rotl32(b, 9), a, tt1
         h, g, f, e = g, _dm_rotl32(f, 19), e, (tt2 ^ _dm_rotl32(tt2, 9) ^ _dm_rotl32(tt2, 17)) & _DM_U32
     return [(a ^ v[0]) & _DM_U32, (b ^ v[1]) & _DM_U32, (c ^ v[2]) & _DM_U32, (d ^ v[3]) & _DM_U32,
-            (e ^ v[4]) & _DM_U32, (f ^ v[5]) & _DM_U32, (g ^ v[6]) & _DM_U32, (h ^ v[7]) & _DM_U32]
+        (e ^ v[4]) & _DM_U32, (f ^ v[5]) & _DM_U32, (g ^ v[6]) & _DM_U32, (h ^ v[7]) & _DM_U32]
 
 
 def _dm_sm3(data: bytes) -> bytes:
@@ -609,7 +623,7 @@ def _dm_simon_expand(k: list) -> list:
         tmp = _dm_x64(tmp, key[i - 3])
         tmp = _dm_x64(tmp, _dm_rotr64(tmp, 1))
         key.append(_dm_x64(_dm_x64(_dm_not64(key[i - 4]), tmp),
-                           (0, (_dm_simon_zbit((i - 4) % 62) ^ 3) & _DM_U32)))
+            (0, (_dm_simon_zbit((i - 4) % 62) ^ 3) & _DM_U32)))
     return key
 
 
@@ -702,7 +716,7 @@ def _dm_varint(out: bytearray, value: int) -> None:
 # ---------------------------- argus / ladon ----------------------------
 def _dm_simon_padded(pb: bytes) -> bytes:
     key = _dm_simon_expand([_dm_u64le(_DM_SIMON_KEY, 0), _dm_u64le(_DM_SIMON_KEY, 8),
-                            _dm_u64le(_DM_SIMON_KEY, 16), _dm_u64le(_DM_SIMON_KEY, 24)])
+        _dm_u64le(_DM_SIMON_KEY, 16), _dm_u64le(_DM_SIMON_KEY, 24)])
     out = bytearray()
     for i in range(len(pb) // 16):
         off = i * 16
@@ -739,7 +753,7 @@ def _dm_query_param(query: str, name: str) -> str:
 
 
 def _dm_argus_sign(query: str, stub_hex: str, ts: int, aid: int, license_id: int,
-                   device_id: str, install_id: str = "", rand_field: int = 0) -> str:
+    device_id: str, install_id: str = "", rand_field: int = 0) -> str:
     if not rand_field:
         rand_field = random.randint(1, 2147483647)
     body_hash = _dm_sm3_prefix6(bytes.fromhex(stub_hex)) if stub_hex else _dm_sm3_prefix6(b"\0" * 16)
@@ -787,9 +801,9 @@ def _dm_ladon_expand(md5hex: str) -> bytearray:
 
 def _dm_ladon_block(ht: bytearray, src: bytearray, off: int) -> bytes:
     d0 = ((src[off + 4] | src[off + 5] << 8 | src[off + 6] << 16 | src[off + 7] << 24) & _DM_U32,
-          (src[off] | src[off + 1] << 8 | src[off + 2] << 16 | src[off + 3] << 24) & _DM_U32)
+        (src[off] | src[off + 1] << 8 | src[off + 2] << 16 | src[off + 3] << 24) & _DM_U32)
     d1 = ((src[off + 12] | src[off + 13] << 8 | src[off + 14] << 16 | src[off + 15] << 24) & _DM_U32,
-          (src[off + 8] | src[off + 9] << 8 | src[off + 10] << 16 | src[off + 11] << 24) & _DM_U32)
+        (src[off + 8] | src[off + 9] << 8 | src[off + 10] << 16 | src[off + 11] << 24) & _DM_U32)
     for i in range(34):
         h0 = (ht[i * 8 + 4] | ht[i * 8 + 5] << 8 | ht[i * 8 + 6] << 16 | ht[i * 8 + 7] << 24) & _DM_U32
         h1 = (ht[i * 8] | ht[i * 8 + 1] << 8 | ht[i * 8 + 2] << 16 | ht[i * 8 + 3] << 24) & _DM_U32
@@ -820,7 +834,7 @@ def _dm_ladon_encrypt(ts: int, license_id: int, aid: int, rand4: bytes) -> str:
 
 
 def _dm_sign_headers(query: str, body: bytes, device_id: str, install_id: str = "",
-                     aid: int = 8662, license_id: int = 1611921764) -> dict:
+    aid: int = 8662, license_id: int = 1611921764) -> dict:
     ts = int(time.time())
     stub = hashlib.md5(body).hexdigest() if body else ""
     headers = {
@@ -850,7 +864,7 @@ def _dm_query(device_id: str) -> str:
 
 
 def _dm_page(vid: str, series_id: str, start_ms: int, device_id: str,
-             install_id: str = "") -> tuple[list, dict, dict]:
+    install_id: str = "") -> tuple[list, dict, dict]:
     """取一个时间窗的弹幕，返回 (items, common_list_info, extra)。"""
     payload = {
         "business_param": {
@@ -972,7 +986,7 @@ def _dm_fetch(vid: str, series_id: str, device_id: str, install_id: str = "") ->
                         results.append(([], {}, {}))
             else:
                 futures = [pool.submit(_dm_page, vid, series_id, start, device_id, install_id)
-                           for start in batch]
+                    for start in batch]
                 results = []
                 for future in futures:
                     try:
@@ -1022,7 +1036,7 @@ def _dm_rows(items: list) -> list:
         if not text:
             continue
         out.append({"time": round(ms / 10.0) / 100.0, "type": 1,
-                    "color": 16777215, "text": text})
+            "color": 16777215, "text": text})
     return out
 
 
@@ -1052,7 +1066,7 @@ def _dm_set_state(vid: str, items: list, error: str = "") -> None:
 
 
 def _dm_get(vid: str, series_id: str = "", device_id: str = "", install_id: str = "",
-            wait: float = 0, force: bool = False) -> dict:
+    wait: float = 0, force: bool = False) -> dict:
     """拿一集弹幕（带缓存 + 后台去重）。wait 秒内没取完就先返回当前状态。
 
     force=True 时忽略缓存里「上次取失败」的结果，重新请求一次；
@@ -1139,7 +1153,7 @@ def _dm_xml_escape(text: str) -> str:
     # XML 1.0 不允许大多数控制字符；先剔除，避免一条异常弹幕弄坏整份 XML。
     clean = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F]", "", str(text))
     return (clean.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-            .replace('"', "&quot;").replace("'", "&apos;"))
+        .replace('"', "&quot;").replace("'", "&apos;"))
 
 
 def _dm_to_xml(chat_id: str, items: list) -> bytes:
@@ -1152,7 +1166,7 @@ def _dm_to_xml(chat_id: str, items: list) -> bytes:
     ]
     for row in _dm_rows(items):
         body.append('<d p="%.2f,1,25,%d,0,0,0,0">%s</d>'
-                    % (float(row["time"]), int(row["color"]), _dm_xml_escape(row["text"])))
+            % (float(row["time"]), int(row["color"]), _dm_xml_escape(row["text"])))
     body.append("</i>")
     return "".join(body).encode("utf-8")
 
@@ -1182,10 +1196,10 @@ def _dm_push_local(url: str, vid: str) -> None:
             for _i in range(8):
                 time.sleep(4.0)
                 if _DM_HIT.get(vid, 0) > time.time() - 30:
-                    return          # 播放器自己来取过了，不必推
+                    return  # 播放器自己来取过了，不必推
                 _others = [t for k, t in list(_DM_STREAM_HIT.items()) if k != vid]
                 if _others and max(_others) > time.time() - 4.0:
-                    continue        # 还有别的集在取流，说明在预载/还没切过来
+                    continue  # 还有别的集在取流，说明在预载/还没切过来
                 target = "http://127.0.0.1:9978/action?do=refresh&type=danmaku&path=" + _quote(url, safe="")
                 with requests.Session() as session:
                     session.trust_env = False
@@ -1368,12 +1382,12 @@ VIDEO_HOST_CANDIDATES = (
     "api5-normal-sinfonlinea.fqnovel.com",
     "api5-normal-sinfonlinec.fqnovel.com",
 )
-VIDEO_HOST_TTL = 6 * 3600          # 官网域名线索缓存时长(秒)
-VIDEO_HOST_TIMEOUT = 6             # 官网线索抓取超时(秒)
+VIDEO_HOST_TTL = 6 * 3600  # 官网域名线索缓存时长(秒)
+VIDEO_HOST_TIMEOUT = 6  # 官网线索抓取超时(秒)
 _VIDEO_HOST_LOCK = threading.RLock()
-_VIDEO_HOST_GOOD = ""              # 本次会话已验证可用的域名
-_VIDEO_HOST_DISCOVER = None        # (抓取时间, [域名...])
-_VIDEO_HOST_DEAD = set()           # DNS 解析不出来的域名, 会话内不再重试
+_VIDEO_HOST_GOOD = ""  # 本次会话已验证可用的域名
+_VIDEO_HOST_DISCOVER = None  # (抓取时间, [域名...])
+_VIDEO_HOST_DEAD = set()  # DNS 解析不出来的域名, 会话内不再重试
 
 
 # host 直播域名缓存: 纯内存, 不落盘
@@ -1399,10 +1413,10 @@ def _hg_host_discover() -> list:
     found = []
     try:
         resp = requests.get(SITE + "/", timeout=VIDEO_HOST_TIMEOUT,
-                            headers={"User-Agent": UA})
+            headers={"User-Agent": UA})
         seen = set()
         for host in re.findall(r"([a-z0-9][a-z0-9\-\.]*\.fqnovel\.com)",
-                               resp.text or ""):
+            resp.text or ""):
             host = host.strip().lower()
             if host and host not in seen:
                 seen.add(host)
@@ -1434,7 +1448,7 @@ def _hg_video_hosts() -> list:
         good = _VIDEO_HOST_GOOD
     order = []
     for host in ([good, _hg_host_last_good()] + _hg_host_discover()
-                 + list(VIDEO_HOST_CANDIDATES)):
+        + list(VIDEO_HOST_CANDIDATES)):
         host = str(host or "").strip().lower()
         if host and host not in order:
             order.append(host)
@@ -1533,7 +1547,7 @@ def _router_data(html: str) -> dict[str, Any]:
     if not match:
         raise HongguoPluginError("页面没有路由数据")
     try:
-        value, _ = json.JSONDecoder().raw_decode(html[match.end() :])
+        value, _ = json.JSONDecoder().raw_decode(html[match.end():])
     except json.JSONDecodeError as exc:
         raise HongguoPluginError("页面路由数据解析失败") from exc
     if not isinstance(value, dict):
@@ -1550,7 +1564,7 @@ def _media_urls(item: Mapping[str, Any]) -> list[str]:
                 walk(child)
         elif isinstance(value, Mapping):
             for key in ("url", "uri", "src", "download_url", "main_url",
-                        "backup_url", "backup_url_1", "play_addr", "url_list"):
+                "backup_url", "backup_url_1", "play_addr", "url_list"):
                 walk(value.get(key))
         else:
             text = _text(value)
@@ -1587,7 +1601,7 @@ def _hg_config_https_url(value: Any, allow_path: bool = True) -> str:
         parsed = urlparse(text)
         host = _hg_config_host(parsed.hostname or "")
         if (parsed.scheme.lower() != "https" or not host or parsed.username or
-                parsed.password or parsed.fragment or (parsed.port not in (None, 443))):
+            parsed.password or parsed.fragment or (parsed.port not in (None, 443))):
             return ""
         if not allow_path and (parsed.path not in ("", "/") or parsed.query):
             return ""
@@ -1645,11 +1659,11 @@ def _hg_apply_remote_config(payload: Mapping[str, Any]) -> list[str]:
         if re.fullmatch(r"\d{5,8}", code) and re.fullmatch(r"\d+(?:\.\d+){2,3}", name):
             for device in (_p114__V5_VM_DEVICE, _p114__V5_PRELOAD_DEVICE, _p114__V5_PLAYER_DEVICE):
                 device.update({"version_code": code, "version_name": name,
-                               "update_version_code": code, "manifest_version_code": code})
+                    "update_version_code": code, "manifest_version_code": code})
             _p114__V5_VM_UA = re.sub(r"com\.phoenix\.read/\d+",
-                                     "com.phoenix.read/" + code, _p114__V5_VM_UA)
+                "com.phoenix.read/" + code, _p114__V5_VM_UA)
             _p114__V5_PLAYER_UA = re.sub(r"com\.phoenix\.read/\d+",
-                                         "com.phoenix.read/" + code, _p114__V5_PLAYER_UA)
+                "com.phoenix.read/" + code, _p114__V5_PLAYER_UA)
             applied.append("playback_version")
     if not applied:
         raise HongguoPluginError("热修复配置没有可应用字段")
@@ -1717,7 +1731,7 @@ def derive_content_key(spade_b64: str) -> bytes:
         v8 = len(raw) - 1
     if v8 < 33:
         raise HongguoPluginError("spade_a 长度异常")
-    value = bytearray(raw[1 : 1 + v8])
+    value = bytearray(raw[1:1 + v8])
     va, vb = 85, 246
     for index in range(v8):
         previous = va if index & 1 else vb
@@ -1733,18 +1747,18 @@ def derive_content_key(spade_b64: str) -> bytes:
 
 def _find_box(data: memoryview, fourcc: bytes, start: int) -> tuple[int, int]:
     for index in range(max(4, start), len(data) - 4):
-        if data[index : index + 4] != fourcc:
+        if data[index:index + 4] != fourcc:
             continue
-        size = struct.unpack(">I", data[index - 4 : index])[0]
+        size = struct.unpack(">I", data[index - 4:index])[0]
         if size == 1 and index + 12 <= len(data):
-            size = struct.unpack(">Q", data[index + 4 : index + 12])[0]
+            size = struct.unpack(">Q", data[index + 4:index + 12])[0]
         if 8 <= size <= 5_000_000 and index - 4 + size <= len(data):
             return index - 4, size
     return -1, 0
 
 def _box_body(data: memoryview, fourcc: bytes, start: int) -> memoryview | None:
     offset, size = _find_box(data, fourcc, start)
-    return data[offset + 8 : offset + size] if offset >= 0 else None
+    return data[offset + 8:offset + size] if offset >= 0 else None
 
 def _parse_track(
     moov: memoryview,
@@ -1773,7 +1787,7 @@ def _parse_track(
         [default_size] * sample_count
         if default_size
         else [
-            struct.unpack(">I", stsz[12 + index * 4 : 16 + index * 4])[0]
+            struct.unpack(">I", stsz[12 + index * 4:16 + index * 4])[0]
             for index in range(sample_count)
         ]
     )
@@ -1784,7 +1798,7 @@ def _parse_track(
     offsets = [
         int.from_bytes(
             chunk_table[
-                8 + index * chunk_width : 8 + (index + 1) * chunk_width
+                8 + index * chunk_width:8 + (index + 1) * chunk_width
             ],
             "big",
         )
@@ -1793,8 +1807,8 @@ def _parse_track(
     entry_count = struct.unpack(">I", stsc[4:8])[0]
     entries = [
         (
-            struct.unpack(">I", stsc[8 + index * 12 : 12 + index * 12])[0],
-            struct.unpack(">I", stsc[12 + index * 12 : 16 + index * 12])[0],
+            struct.unpack(">I", stsc[8 + index * 12:12 + index * 12])[0],
+            struct.unpack(">I", stsc[12 + index * 12:16 + index * 12])[0],
         )
         for index in range(entry_count)
     ]
@@ -1808,7 +1822,7 @@ def _parse_track(
     if len(saiz) < saiz_cursor + 5:
         return None
     default_aux_size = saiz[saiz_cursor]
-    aux_count = struct.unpack(">I", saiz[saiz_cursor + 1 : saiz_cursor + 5])[0]
+    aux_count = struct.unpack(">I", saiz[saiz_cursor + 1:saiz_cursor + 5])[0]
     aux_sizes = (
         [default_aux_size] * aux_count
         if default_aux_size
@@ -1825,11 +1839,11 @@ def _parse_track(
     offset_width = 8 if saio[0] == 1 else 4
     if len(saio) < saio_cursor + 4 + offset_width:
         return None
-    entry_count = int.from_bytes(saio[saio_cursor : saio_cursor + 4], "big")
+    entry_count = int.from_bytes(saio[saio_cursor:saio_cursor + 4], "big")
     if entry_count < 1:
         return None
     aux_offset = int.from_bytes(
-        saio[saio_cursor + 4 : saio_cursor + 4 + offset_width],
+        saio[saio_cursor + 4:saio_cursor + 4 + offset_width],
         "big",
     )
     return sizes, offsets, chunk_samples, aux_sizes, aux_offset, sample_count
@@ -1840,7 +1854,7 @@ def _replace_fourcc(data: bytearray, old: bytes, new: bytes) -> None:
         position = data.find(old, position)
         if position < 0:
             return
-        data[position : position + len(old)] = new
+        data[position:position + len(old)] = new
         position += len(new)
 
 def _replace_sinf(data: bytearray) -> None:
@@ -1850,11 +1864,11 @@ def _replace_sinf(data: bytearray) -> None:
         if position < 0:
             return
         if position >= 4:
-            size = struct.unpack(">I", data[position - 4 : position])[0]
+            size = struct.unpack(">I", data[position - 4:position])[0]
             end = position - 4 + size
             if 8 <= size < 50_000 and end <= len(data):
-                data[position : position + 4] = b"free"
-                data[position + 4 : end] = b"\x00" * max(0, end - position - 4)
+                data[position:position + 4] = b"free"
+                data[position + 4:end] = b"\x00" * max(0, end - position - 4)
                 position = end
                 continue
         position += 4
@@ -1868,7 +1882,7 @@ def decrypt_mp4_cenc(data: bytes, content_key: bytes) -> bytes:
     moov_start, moov_size = _find_box(memoryview(result), b"moov", 0)
     if moov_start < 0 or moov_size < 8:
         raise HongguoPluginError("MP4 moov 越界")
-    moov = memoryview(result)[moov_start : moov_start + moov_size]
+    moov = memoryview(result)[moov_start:moov_start + moov_size]
     tracks: list[int] = []
     track_search = 0
     while True:
@@ -1886,7 +1900,7 @@ def decrypt_mp4_cenc(data: bytes, content_key: bytes) -> bytes:
         aux_size = sum(max(size, 8) for size in aux_sizes)
         if not sample_count or aux_offset < 0 or aux_offset + aux_size > len(result):
             continue
-        aux = result[aux_offset : aux_offset + aux_size]
+        aux = result[aux_offset:aux_offset + aux_size]
         sample_index = 0
         aux_index = 0
         for chunk_index, chunk_offset in enumerate(offsets):
@@ -1900,11 +1914,11 @@ def decrypt_mp4_cenc(data: bytes, content_key: bytes) -> bytes:
                 if sample_index >= len(aux_sizes):
                     raise HongguoPluginError("MP4 辅助信息数量不足")
                 entry_size = max(aux_sizes[sample_index], 8)
-                iv = bytes(aux[aux_index : aux_index + min(entry_size, 8)]).ljust(
+                iv = bytes(aux[aux_index:aux_index + min(entry_size, 8)]).ljust(
                     8, b"\0"
                 ) + b"\0" * 8
-                result[current : current + size] = _aes_ctr_decrypt(
-                    content_key, iv, bytes(result[current : current + size])
+                result[current:current + size] = _aes_ctr_decrypt(
+                    content_key, iv, bytes(result[current:current + size])
                 )
                 current += size
                 sample_index += 1
@@ -1912,10 +1926,10 @@ def decrypt_mp4_cenc(data: bytes, content_key: bytes) -> bytes:
                 decrypted_samples += 1
     if not decrypted_samples:
         raise HongguoPluginError("MP4 没有可解密的 CENC 样本")
-    moov_buffer = bytearray(result[moov_start : moov_start + moov_size])
+    moov_buffer = bytearray(result[moov_start:moov_start + moov_size])
     _restore_cenc_codecs(moov_buffer)
     _replace_sinf(moov_buffer)
-    result[moov_start : moov_start + moov_size] = moov_buffer
+    result[moov_start:moov_start + moov_size] = moov_buffer
     return bytes(result)
 
 # 媒体 CDN 不带 Referer: 部分边缘节点(v5-bd-daily-reading-video)带 Referer 必回 403,
@@ -1954,12 +1968,12 @@ def _toplevel_boxes(buf: bytes) -> list[tuple[int, int, bytes]]:
     boxes: list[tuple[int, int, bytes]] = []
     cursor = 0
     while cursor + 8 <= len(buf):
-        size = struct.unpack(">I", buf[cursor : cursor + 4])[0]
-        fourcc = bytes(buf[cursor + 4 : cursor + 8])
+        size = struct.unpack(">I", buf[cursor:cursor + 4])[0]
+        fourcc = bytes(buf[cursor + 4:cursor + 8])
         if size == 1:
             if cursor + 16 > len(buf):
                 break
-            size = struct.unpack(">Q", buf[cursor + 8 : cursor + 16])[0]
+            size = struct.unpack(">Q", buf[cursor + 8:cursor + 16])[0]
         if size < 8:
             break
         boxes.append((cursor, size, fourcc))
@@ -2076,7 +2090,7 @@ def _fetch_moov(url: str, deadline: float | None = None) -> tuple[int, int, byte
     if moov_start + moov_size > total:
         raise HongguoPluginError("moov 越界")
     if moov_start + moov_size <= len(probe):
-        return total, moov_start, bytes(probe[moov_start : moov_start + moov_size])
+        return total, moov_start, bytes(probe[moov_start:moov_start + moov_size])
     moov, _ = _range_get(url, moov_start, moov_start + moov_size - 1, deadline=deadline)
     if len(moov) != moov_size:
         raise HongguoPluginError("moov 分片长度不符")
@@ -2085,14 +2099,14 @@ def _fetch_moov(url: str, deadline: float | None = None) -> tuple[int, int, byte
 
 def _original_format_near(data: bytearray, entry_pos: int, default: bytes) -> bytes:
     """从 sample entry 后的 sinf/frma 读取原始四字符码（avc1/hvc1/mp4a 等）。"""
-    blob = bytes(data[entry_pos : min(len(data), entry_pos + 800)])
+    blob = bytes(data[entry_pos:min(len(data), entry_pos + 800)])
     idx = 0
     while True:
         pos = blob.find(b"frma", idx)
         if pos < 0:
             return default
         if pos + 8 <= len(blob):
-            fmt = bytes(blob[pos + 4 : pos + 8])
+            fmt = bytes(blob[pos + 4:pos + 8])
             if fmt not in (b"", b"\x00\x00\x00\x00", b"encv", b"enca") and all(32 <= c < 127 for c in fmt):
                 return fmt
         idx = pos + 4
@@ -2105,14 +2119,14 @@ def _restore_cenc_codecs(data: bytearray) -> None:
         pos = data.find(b"encv", pos)
         if pos < 0:
             break
-        data[pos : pos + 4] = _original_format_near(data, pos, b"avc1")
+        data[pos:pos + 4] = _original_format_near(data, pos, b"avc1")
         pos += 4
     pos = 0
     while True:
         pos = data.find(b"enca", pos)
         if pos < 0:
             break
-        data[pos : pos + 4] = _original_format_near(data, pos, b"mp4a")
+        data[pos:pos + 4] = _original_format_near(data, pos, b"mp4a")
         pos += 4
 
 
@@ -2140,22 +2154,22 @@ def _moov_video_codecs(moov: bytes) -> set[bytes]:
         if pos < 4:
             break
         search = pos + 4
-        box_size = struct.unpack(">I", data[pos - 4 : pos])[0]
+        box_size = struct.unpack(">I", data[pos - 4:pos])[0]
         if box_size < 16 or pos - 4 + box_size > len(data):
             continue
         box_end = pos - 4 + box_size
-        count = struct.unpack(">I", data[pos + 8 : pos + 12])[0]
+        count = struct.unpack(">I", data[pos + 8:pos + 12])[0]
         entry = pos + 12
         for _ in range(count):
             if entry + 8 > box_end:
                 break
-            entry_size = struct.unpack(">I", data[entry : entry + 4])[0]
+            entry_size = struct.unpack(">I", data[entry:entry + 4])[0]
             if entry_size < 8 or entry + entry_size > box_end:
                 break
-            fourcc = data[entry + 4 : entry + 8]
+            fourcc = data[entry + 4:entry + 8]
             if fourcc in (b"encv", b"enca"):
                 fourcc = _original_format_near(
-                    bytearray(data[entry : entry + entry_size]), 4, b""
+                    bytearray(data[entry:entry + entry_size]), 4, b""
                 )
             if fourcc and fourcc not in _AUDIO_SAMPLE_CODECS:
                 codecs.add(fourcc)
@@ -2174,7 +2188,7 @@ def _mp4_playable(data: bytes) -> bool:
         return False
     for offset, size, fourcc in _toplevel_boxes(data):
         if fourcc == b"moov":
-            return _moov_playable(data[offset : offset + size])
+            return _moov_playable(data[offset:offset + size])
     return False
 
 
@@ -2195,7 +2209,7 @@ def _sample_table(moov: bytes, moov_start: int) -> list[tuple[int, int, bytes]]:
         aux_local = aux_offset - moov_start
         if aux_local < 0 or aux_local + aux_length > len(moov):
             raise HongguoPluginError("CENC 辅助信息不在 moov 内，无法流式解密")
-        aux = moov[aux_local : aux_local + aux_length]
+        aux = moov[aux_local:aux_local + aux_length]
         sample_index = 0
         aux_index = 0
         for chunk_index, chunk_offset in enumerate(offsets):
@@ -2207,7 +2221,7 @@ def _sample_table(moov: bytes, moov_start: int) -> list[tuple[int, int, bytes]]:
                     raise HongguoPluginError("CENC 辅助信息数量不足")
                 entry_size = max(aux_sizes[sample_index], 8)
                 initial_vector = bytes(
-                    aux[aux_index : aux_index + min(entry_size, 8)]
+                    aux[aux_index:aux_index + min(entry_size, 8)]
                 ).ljust(8, b"\0") + b"\0" * 8
                 samples.append((current, sizes[sample_index], initial_vector))
                 current += sizes[sample_index]
@@ -2272,14 +2286,14 @@ class _StreamSession:
             plain = _aes_ctr_decrypt(
                 self.content_key,
                 counter,
-                b"\0" * padding + bytes(buffer[first - base : last - base + 1]),
+                b"\0" * padding + bytes(buffer[first - base:last - base + 1]),
             )
-            buffer[first - base : last - base + 1] = plain[padding:]
+            buffer[first - base:last - base + 1] = plain[padding:]
         if base < self.moov_end and end >= self.moov_start:
             first = max(base, self.moov_start)
             last = min(end, self.moov_end - 1)
-            buffer[first - base : last - base + 1] = self.moov_plain[
-                first - self.moov_start : last - self.moov_start + 1
+            buffer[first - base:last - base + 1] = self.moov_plain[
+                first - self.moov_start:last - self.moov_start + 1
             ]
 
     def read_range(self, start: int, end: int) -> bytes:
@@ -2533,7 +2547,7 @@ class _StreamHandler(BaseHTTPRequestHandler):
         """本机只读诊断：不返回 device_id、iid、Cookie、密钥或媒体 URL。"""
         with _STREAM_LOCK:
             stream = {"port": int(_STREAM_STATE.get("port") or 0),
-                      "sessions": len(_STREAM_STATE.get("sessions") or {})}
+                "sessions": len(_STREAM_STATE.get("sessions") or {})}
         with _V5_MODEL_GUARD:
             model = {"entries": len(_V5_MODEL_CACHE), **_V5_MODEL_STATS}
         with _p114__V5_DETAIL_LOCK:
@@ -2781,8 +2795,8 @@ def _hg_device_save(devid: str, install_id: str, registered: bool = False) -> No
 
 def _hg_random_device() -> dict[str, str]:
     return {
-        _DID_KEY: str(random.randint(10**17, 10**18 - 1)),
-        "install_id": str(random.randint(10**17, 10**18 - 1)),
+        _DID_KEY: str(random.randint(10 ** 17, 10 ** 18 - 1)),
+        "install_id": str(random.randint(10 ** 17, 10 ** 18 - 1)),
         "registered": False,
     }
 
@@ -2845,17 +2859,20 @@ def _device_config(config: Mapping[str, Any]) -> dict[str, str]:
 """标准 AES-128 纯 Python 实现（仅加密），供 ttEncrypt 无第三方库兜底。
 算法与主文件已验证的 _PureAES128 一致（扁平 16 字节状态）。"""
 _p114__v5_SBOX = (
-    99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,
-    173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,
-    4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,
-    179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,
-    77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,
-    210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,
-    238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,
-    109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,
-    75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,
-    217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,
-    187,22)
+    99, 124, 119, 123, 242, 107, 111, 197, 48, 1, 103, 43, 254, 215, 171, 118, 202, 130, 201, 125, 250, 89, 71, 240,
+    173, 212, 162, 175, 156, 164, 114, 192, 183, 253, 147, 38, 54, 63, 247, 204, 52, 165, 229, 241, 113, 216, 49, 21,
+    4, 199, 35, 195, 24, 150, 5, 154, 7, 18, 128, 226, 235, 39, 178, 117, 9, 131, 44, 26, 27, 110, 90, 160, 82, 59, 214,
+    179, 41, 227, 47, 132, 83, 209, 0, 237, 32, 252, 177, 91, 106, 203, 190, 57, 74, 76, 88, 207, 208, 239, 170, 251,
+    67,
+    77, 51, 133, 69, 249, 2, 127, 80, 60, 159, 168, 81, 163, 64, 143, 146, 157, 56, 245, 188, 182, 218, 33, 16, 255,
+    243,
+    210, 205, 12, 19, 236, 95, 151, 68, 23, 196, 167, 126, 61, 100, 93, 25, 115, 96, 129, 79, 220, 34, 42, 144, 136, 70,
+    238, 184, 20, 222, 94, 11, 219, 224, 50, 58, 10, 73, 6, 36, 92, 194, 211, 172, 98, 145, 149, 228, 121, 231, 200, 55,
+    109, 141, 213, 78, 169, 108, 86, 244, 234, 101, 122, 174, 8, 186, 120, 37, 46, 28, 166, 180, 198, 232, 221, 116, 31,
+    75, 189, 139, 138, 112, 62, 181, 102, 72, 3, 246, 14, 97, 53, 87, 185, 134, 193, 29, 158, 225, 248, 152, 17, 105,
+    217, 142, 148, 155, 30, 135, 233, 206, 85, 40, 223, 140, 161, 137, 13, 191, 230, 66, 104, 65, 153, 45, 15, 176, 84,
+    187, 22
+)
 _p114__v5_RCON = (0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1B, 0x36)
 # ShiftRows 置换（与主文件一致）
 _p114__v5__SHIFT = (0, 5, 10, 15, 4, 9, 14, 3, 8, 13, 2, 7, 12, 1, 6, 11)
@@ -3007,7 +3024,7 @@ def _p114__v5__sm3_rotl(x, k):
 
 class _p114__v5__SM3Impl:
     _IV = [0x7380166F, 0x4914B2B9, 0x172442D7, 0xDA8A0600,
-           0xA96F30BC, 0x163138AA, 0xE38DEE4D, 0xB0FB0E4E]
+        0xA96F30BC, 0x163138AA, 0xE38DEE4D, 0xB0FB0E4E]
 
     def __init__(self, data: bytes):
         h = list(self._IV)
@@ -3023,7 +3040,7 @@ class _p114__v5__SM3Impl:
             for j in range(16, 68):
                 x = w[j - 16] ^ w[j - 9] ^ _p114__v5__sm3_rotl(w[j - 3], 15)
                 w.append(_p114__v5_u32(x ^ _p114__v5__sm3_rotl(x, 15) ^ _p114__v5__sm3_rotl(x, 23)
-                             ^ _p114__v5__sm3_rotl(w[j - 13], 7) ^ w[j - 6]))
+                    ^ _p114__v5__sm3_rotl(w[j - 13], 7) ^ w[j - 6]))
             w1 = [w[j] ^ w[j + 4] for j in range(64)]
             a, b, c, d, e, f, g, hh = h
             for j in range(64):
@@ -3039,7 +3056,9 @@ class _p114__v5__SM3Impl:
                 tt1 = _p114__v5_u32(ff + d + ss2 + w1[j])
                 tt2 = _p114__v5_u32(gg + hh + ss1 + w[j])
                 d, c, b, a = c, _p114__v5__sm3_rotl(b, 9), a, tt1
-                hh, g, f, e = g, _p114__v5__sm3_rotl(f, 19), e, _p114__v5_u32(tt2 ^ _p114__v5__sm3_rotl(tt2, 9) ^ _p114__v5__sm3_rotl(tt2, 17))
+                hh, g, f, e = g, _p114__v5__sm3_rotl(f, 19), e, _p114__v5_u32(
+                    tt2 ^ _p114__v5__sm3_rotl(tt2, 9) ^ _p114__v5__sm3_rotl(tt2, 17)
+                )
             h = [_p114__v5_u32(x ^ y) for x, y in zip(h, [a, b, c, d, e, f, g, hh])]
         self._h = b"".join(x.to_bytes(4, "big") for x in h)
 
@@ -3160,7 +3179,7 @@ def _p114__v5_hash_f13v5(query_sm3: bytes, body_md5: bytes, ts_bytes: bytes, khr
         di0 = di1
 
     init_raw = [0x7ABA4FC8, 0x67166507, 0x6403FA00, 0x340F512F,
-                984304912, 3005047866, 2874125293, 2152413264]
+        984304912, 3005047866, 2874125293, 2152413264]
     init = [_p114__v5_ror(x, count_v2 & 31) for x in init_raw]
     chosen = [96, 1, 3, 4, 0, 6, 5, 2, 0, 7, 7]
     d = list(init)
@@ -3360,8 +3379,8 @@ class _p114__v5_AesV3:
                 bit = wire[j]
                 mask = (1 << bit) & 0xFF
                 _p114__v5__aes_put(out, at + j,
-                         (_p114__v5__aes_src(out, at + j) & ((~mask) & 0xFF))
-                         | (((k >> compact[j]) & 1) << bit))
+                    (_p114__v5__aes_src(out, at + j) & ((~mask) & 0xFF))
+                    | (((k >> compact[j]) & 1) << bit))
         return bytes([key[-1]]) + bytes(out)
 
 
@@ -3458,7 +3477,7 @@ def _p114__v5_medusa_v5(url: str, body: bytes | None, khronos: int, who: dict) -
     check = (((query_sm3[0] & 63) << 14) | 0x18000001 | ((f13[0] & 63) << 8)) & _p114__v5_U32
     xm_rand = _p114__v5_rnd_int32()
     packed = (bytes([0xCA]) + _p114__v5_le32(xm_rand) + _p114__v5_le32(check) + bytes(transformed)
-              + bytes([(nonce >> 16) & 255, (nonce >> 24) & 255]))
+        + bytes([(nonce >> 16) & 255, (nonce >> 24) & 255]))
     encrypted = _p114__v5_AesV3(_p114__v5_md5(_p114__v5_V5_SIGN_KEY[:16]), khronos).encrypt(
         packed, _p114__v5_md5(_p114__v5_V5_SIGN_KEY[16:32]))
     prefix = bytearray(_p114__v5_le32(5) + _p114__v5_V5_MAGIC)
@@ -3553,10 +3572,10 @@ _p114__v5_KDF_SALT = bytes.fromhex(
     "f49baf7f08e8d68d26a72e37c1a95a2f1f05a51892aef2949732b62a38aadd58")
 
 _p114__v5_REGISTER_URL = ("https://log5-applog-lf.fqnovel.com/service/2/device_register/"
-                "?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin"
-                "&use_store_region_cookie=1")
+    "?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin"
+    "&use_store_region_cookie=1")
 _p114__v5_REGISTER_UA = ("com.phoenix.read/72232 (Linux; U; Android 16; zh_CN; 25053RT47C; "
-               "Build/BP2A.250605.031.A3)")
+    "Build/BP2A.250605.031.A3)")
 
 
 def _p114__v5__pkcs7(data: bytes) -> bytes:
@@ -3606,7 +3625,7 @@ def _p114__v5_build_body(now: int, cdid: str, random: bytes | None = None) -> by
         "tz_offset": 28800, "sim_region": "cn", "sim_serial_number": [], "oaid_may_support": False,
         "req_id": str(uuid.uuid4()), "device_platform": "android",
         "custom": {"account_region_src": "fallback", "account_region": "cn", "host_bit": 64,
-                   "dragon_device_type": "phone"},
+            "dragon_device_type": "phone"},
         "pre_installed_channel": "",
         "apk_first_install_time": now, "is_system_app": 0, "sdk_flavor": "china", "guest_mode": 0,
     }
@@ -3667,13 +3686,13 @@ def _p114__v5_parse_response(resp_bytes: bytes, status: int) -> dict:
 
 # ===== v5 取流入口（a 域名 player/v1 + v5 签名 + ttEncrypt 注册） =====
 _p114__V5_STATUS = {"cooldown_until": 0.0, "fail_streak": 0}
-_p114__V5_COOLDOWN_SECONDS = 180.0   # v5 失败后冷却 3 分钟再自动重探
+_p114__V5_COOLDOWN_SECONDS = 180.0  # v5 失败后冷却 3 分钟再自动重探
 _p114__V5_FAIL_STREAK_LIMIT = 2
 
 _p114__V5_PLAYER_API = ("https://api5-normal-sinfonlinea.fqnovel.com"
-                  "/novel/player/multi_video_model/player/v1")
+    "/novel/player/multi_video_model/player/v1")
 _p114__V5_PLAYER_UA = ("com.phoenix.read/73932 (Linux; U; Android 12; zh_CN_#Hans; "
-                 "PGT-AN10; Build/V417IR;tt-ok/3.12.13.20)")
+    "PGT-AN10; Build/V417IR;tt-ok/3.12.13.20)")
 _p114__V5_PLAYER_DEVICE = {
     "aid": "8662", "app_name": "novelread", "version_code": "74332",
     "version_name": "7.4.3.32", "channel": "vivo_8662_64",
@@ -3708,9 +3727,9 @@ def _p114__v5_register_identity() -> dict:
 # 与随机服务 hg_server.js 的 /detail 同链路。注册参数保持 7.3.9.32，
 # 与 _p114__v5_build_body 完全一致，避免注册版本和签名版本混用。
 _p114__V5_DETAIL_API = ("https://api5-normal-sinfonlineb.fqnovel.com"
-                        "/reading/bookapi/video_tab/video_detail/v1/")
+    "/reading/bookapi/video_tab/video_detail/v1/")
 _p114__V5_DETAIL_UA = ("com.phoenix.read/73932 (Linux; U; Android 16; zh_CN; "
-                       "25053RT47C; Build/BP2A.250605.031.A3)")
+    "25053RT47C; Build/BP2A.250605.031.A3)")
 _p114__V5_DETAIL_CACHE: dict[str, dict[str, Any]] = {}
 _p114__V5_DETAIL_LOCK = threading.RLock()
 _p114__V5_DETAIL_IDENT: dict[str, Any] | None = None
@@ -3725,7 +3744,7 @@ def _p114__v5_detail_identity(force: bool = False) -> dict:
     global _p114__V5_DETAIL_IDENT, _p114__V5_DETAIL_IDENT_AT
     with _p114__V5_DETAIL_LOCK:
         if (not force and _p114__V5_DETAIL_IDENT and
-                time.time() - _p114__V5_DETAIL_IDENT_AT < 6 * 3600):
+            time.time() - _p114__V5_DETAIL_IDENT_AT < 6 * 3600):
             return dict(_p114__V5_DETAIL_IDENT)
         ident = _p114__v5_register_identity()
         _p114__V5_DETAIL_IDENT = dict(ident)
@@ -3741,7 +3760,7 @@ def _p114__v5_identity_invalidate(identity: Mapping[str, Any] | None) -> None:
     with _p114__V5_DETAIL_LOCK:
         current = _p114__V5_DETAIL_IDENT or {}
         if (str(current.get("device_id") or "") ==
-                str(identity.get("device_id") or "")):
+            str(identity.get("device_id") or "")):
             _p114__V5_DETAIL_IDENT = None
             _p114__V5_DETAIL_IDENT_AT = 0.0
 
@@ -3755,7 +3774,7 @@ def _p114__v5_video_detail_network(series_id: str) -> dict:
         cached = _p114__V5_DETAIL_CACHE.get(sid)
         if cached and time.time() - float(cached.get("t") or 0) < _p114__V5_DETAIL_TTL:
             return {"title": cached.get("title") or "",
-                    "list": list(cached.get("list") or [])}
+                "list": list(cached.get("list") or [])}
 
     ident = _p114__v5_detail_identity()
     values = {
@@ -3829,7 +3848,7 @@ def _p114__v5_video_detail_network(series_id: str) -> dict:
     with _p114__V5_DETAIL_LOCK:
         while len(_p114__V5_DETAIL_CACHE) >= _p114__V5_DETAIL_CACHE_MAX:
             oldest = min(_p114__V5_DETAIL_CACHE,
-                         key=lambda key: float((_p114__V5_DETAIL_CACHE.get(key) or {}).get("t") or 0))
+                key=lambda key: float((_p114__V5_DETAIL_CACHE.get(key) or {}).get("t") or 0))
             _p114__V5_DETAIL_CACHE.pop(oldest, None)
         _p114__V5_DETAIL_CACHE[sid] = {
             "t": time.time(), "title": result["title"], "list": list(rows),
@@ -3847,7 +3866,7 @@ def _p114__v5_video_detail(series_id: str) -> dict:
             cached = _p114__V5_DETAIL_CACHE.get(sid)
             if cached and time.time() - float(cached.get("t") or 0) < _p114__V5_DETAIL_STALE_TTL:
                 return {"title": cached.get("title") or "",
-                        "list": list(cached.get("list") or [])}
+                    "list": list(cached.get("list") or [])}
         raise
 
 
@@ -3859,7 +3878,7 @@ def _hg_resolve_episodes(series_id: str, web_vids: Any) -> list[str]:
     try:
         detail = _p114__v5_video_detail(sid)
         app = [str(row.get("vid") or "") for row in detail.get("list") or []
-               if str(row.get("vid") or "").isdigit()]
+            if str(row.get("vid") or "").isdigit()]
     except Exception:
         app = []
     if not app:
@@ -3915,7 +3934,7 @@ def _p114__v5_request_model(video_id: str, deadline: float | None = None) -> dic
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     values = dict(_p114__V5_PLAYER_DEVICE)
     values.update({"iid": identity["iid"], "cdid": identity["cdid"],
-                   "device_id": identity["device_id"]})
+        "device_id": identity["device_id"]})
     url, sign_headers = _p114__v5_sign_playback_v5(_p114__V5_PLAYER_API, values, body, int(time.time() * 1000))
     headers = {
         "User-Agent": _p114__V5_PLAYER_UA,
@@ -3972,7 +3991,7 @@ def _p114__v5_request_model(video_id: str, deadline: float | None = None) -> dic
 # 且播放请求必须配套官方 7.4.5.32 客户端参数集 + /multi_video_model/preload/v1
 # （dr_scene=preload / device_level=2）。旧的 player/v1 形态回 200 空体，保留兜底。
 _p114__V5_PRELOAD_API = "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1"
-_p114__V5_PRELOAD_UA = "okhttp/4.12.0"   # 官方 App 预加载请求用系统默认 UA
+_p114__V5_PRELOAD_UA = "okhttp/4.12.0"  # 官方 App 预加载请求用系统默认 UA
 _p114__V5_PRELOAD_DEVICE = {
     "aid": "8662", "app_name": "novelread",
     "version_code": "74532", "version_name": "7.4.5.32",
@@ -3985,7 +4004,7 @@ _p114__V5_PRELOAD_DEVICE = {
 
 
 def _p114__v5_preload_model(video_id: str, identity: Mapping[str, Any] | None = None,
-                            deadline: float | None = None) -> dict:
+    deadline: float | None = None) -> dict:
     """preload 形态取单个分集 model，返回归一化的 {'video_model': <映射>}。"""
     vid = _text(video_id)
     if not vid.isdigit():
@@ -4011,7 +4030,7 @@ def _p114__v5_preload_model(video_id: str, identity: Mapping[str, Any] | None = 
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     values = dict(_p114__V5_PRELOAD_DEVICE)
     values.update({"iid": identity["iid"], "cdid": identity["cdid"],
-                   "device_id": identity["device_id"]})
+        "device_id": identity["device_id"]})
     url, sign_headers = _p114__v5_sign_playback_v5(_p114__V5_PRELOAD_API, values, body, int(time.time() * 1000))
     headers = {
         "User-Agent": _p114__V5_PRELOAD_UA,
@@ -4042,7 +4061,7 @@ def _p114__v5_preload_model(video_id: str, identity: Mapping[str, Any] | None = 
     entry = rows.get(vid)
     if not isinstance(entry, Mapping):
         entry = next((v for v in rows.values()
-                      if isinstance(v, Mapping) and v.get("video_model") is not None), None)
+            if isinstance(v, Mapping) and v.get("video_model") is not None), None)
     if not isinstance(entry, Mapping) or entry.get("video_model") is None:
         raise HongguoPluginError("preload 播放接口未返回所选分集")
     raw = entry.get("video_model")
@@ -4069,7 +4088,7 @@ _p114__V5_VM_HOSTS = (
 )
 _p114__V5_VM_HOST_GOOD: str | None = None
 _p114__V5_VM_UA = ("com.phoenix.read/74532 (Linux; U; Android 16; zh_CN_#Hans; "
-                   "25053RT47C; Build/BP2A;tt-ok/3.12.13.20)")
+    "25053RT47C; Build/BP2A;tt-ok/3.12.13.20)")
 _p114__V5_VM_DEVICE = {
     "aid": "8662", "app_name": "novelread",
     "version_code": "74532", "version_name": "7.4.5.32",
@@ -4082,7 +4101,7 @@ _p114__V5_VM_DEVICE = {
 
 
 def _p114__v5_vm_model(video_id: str, identity: Mapping[str, Any] | None = None,
-                       deadline: float | None = None) -> dict:
+    deadline: float | None = None) -> dict:
     """player/video_model/v1：7.4.5.32 参数集 + gzip body 顶层 video_id。"""
     vid = _text(video_id)
     if not vid.isdigit():
@@ -4109,7 +4128,7 @@ def _p114__v5_vm_model(video_id: str, identity: Mapping[str, Any] | None = None,
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     values = dict(_p114__V5_VM_DEVICE)
     values.update({"iid": identity["iid"], "cdid": identity["cdid"],
-                   "device_id": identity["device_id"]})
+        "device_id": identity["device_id"]})
     # 域名轮换: 最近可用域名优先, 其余依次兜底; 全挂才向上抛
     global _p114__V5_VM_HOST_GOOD
     hosts = []
@@ -4138,7 +4157,7 @@ def _p114__v5_vm_model(video_id: str, identity: Mapping[str, Any] | None = None,
             continue
         if resp.status_code != 200:
             last_err = HongguoPluginError("video_model 域名 %s HTTP %d"
-                                          % (host, resp.status_code))
+                % (host, resp.status_code))
             continue
         text = resp.text
         if not text.strip():
@@ -4278,7 +4297,7 @@ def _p114_preload_first(video_id: str, deadline: float | None = None):
                 if vid not in _V5_MODEL_CACHE:
                     while len(_V5_MODEL_CACHE) >= _V5_MODEL_CACHE_MAX:
                         oldest = min(_V5_MODEL_CACHE,
-                                     key=lambda key: float((_V5_MODEL_CACHE.get(key) or {}).get("t") or 0))
+                            key=lambda key: float((_V5_MODEL_CACHE.get(key) or {}).get("t") or 0))
                         _V5_MODEL_CACHE.pop(oldest, None)
                 _V5_MODEL_CACHE[vid] = {"t": time.time(), "model": dict(model)}
                 _V5_MODEL_STATS["stored"] += 1
@@ -4294,7 +4313,7 @@ def _p114_preload_first_invalidate(video_id: str) -> None:
 
 
 def _video_model(video_id: str, config: Mapping[str, Any], deadline: float | None = None,
-                 quality: str = "1080") -> dict[str, Any]:
+    quality: str = "1080") -> dict[str, Any]:
     """当前 V5 主链 + preload 备用链；只有明确选择 360 才允许网页预告兜底。"""
     quality = _quality(quality)
     original_id = str(video_id or "").strip()
@@ -4381,7 +4400,7 @@ def _quality(value: Any) -> str:
 # 取流口每条线路只给 quality_type 数字, 没有 definition 字段;
 # 不映射的话 5 档会全部落到默认 1080 上互相覆盖(最后一条是最低档)。
 _QTYPE_TO_Q = {"0": "2160", "2": "1440", "1": "1080",
-               "10": "720", "20": "540", "30": "480", "40": "360"}
+    "10": "720", "20": "540", "30": "480", "40": "360"}
 
 def _select_quality(video_list: Any, wanted: str = "1080") -> tuple[str, dict[str, Any]]:
     def rows_from(value: Any, hinted_quality: str = "") -> list[tuple[str, dict[str, Any]]]:
@@ -4422,7 +4441,7 @@ def _select_quality(video_list: Any, wanted: str = "1080") -> tuple[str, dict[st
         # quality_type=0 是 4K，不能用 `or ""`，否则 0 会被当成缺失并误判成 1080。
         quality_type = item.get("quality_type")
         quality_hint = (_QTYPE_TO_Q.get(str(quality_type), "")
-                        if quality_type is not None else "")
+            if quality_type is not None else "")
         definition = _quality(
             item.get("definition")
             or item.get("vheight")
@@ -4470,7 +4489,7 @@ def _decrypt_spade_url(value: str, key_seed: bytes) -> str:
     raw = _b64(value)
     if len(raw) < 20 or raw[0] != 0xA8 or raw[2:4] != b"\x01\x00":
         raise HongguoPluginError("spade URL 头无效")
-    cipher_data = raw[4 : len(raw) - (len(raw) - 4) % 16]
+    cipher_data = raw[4:len(raw) - (len(raw) - 4) % 16]
     if not cipher_data:
         raise HongguoPluginError("spade URL 密文为空")
     constants = bytes.fromhex(
@@ -4491,7 +4510,7 @@ def _decrypt_spade_url(value: str, key_seed: bytes) -> str:
 def _parse_ref(value: str, prefix: str) -> str:
     if not value.startswith(prefix):
         raise HongguoPluginError("播放引用无效")
-    raw = value[len(prefix) :]
+    raw = value[len(prefix):]
     if not raw or not _VIDEO_ID.fullmatch(raw):
         raise HongguoPluginError("播放引用格式无效")
     return raw
@@ -4937,7 +4956,7 @@ def _suggest_rows(key: str, count: int = 20) -> list:
     if hit and time.time() - hit[0] < _SEARCH_TTL:
         return hit[1]
     url = ("%s/incent_resource/suggestion?app_id=8662&web_id=1234567890123456789"
-           "&query=%s&count=%d" % (SITE, quote(str(key), safe=""), count))
+        "&query=%s&count=%d" % (SITE, quote(str(key), safe=""), count))
     for attempt in range(2):
         try:
             resp = requests.get(url, headers={"User-Agent": APP_UA}, timeout=6)
@@ -4996,7 +5015,7 @@ def _fill_search_cards(rows: list) -> list:
         # 并发 4 路: 实测 8 路会被官网限流(部分请求 6s 才回), 4 路整体 <1s。
         pool = concurrent.futures.ThreadPoolExecutor(max_workers=4)
         futs = {str(r.get("series_id") or ""): pool.submit(_detail_card, r.get("series_id"))
-                for r in missing}
+            for r in missing}
         # 总预算 6s: 官网个别详情页会卡 5s 以上, 不能让整个搜索跟着一起等;
         # 超预算的行先剔除(不出空白卡), 后台线程跑完仍会写进详情缓存, 下次搜索直接命中。
         deadline = time.time() + 6.0
@@ -5057,7 +5076,9 @@ def _category_loader(page: int, q: dict, path: str = "/category") -> dict:
         try:
             # 分类页正常 1s 内回; 偶发 10s+ 卡顿时快速放弃, 壳会自己翻下一页重试。
             data = _data(url, timeout=6, attempts=1)
-            p = (data.get("loaderData") or {}).get("category_$") or (data.get("loaderData") or {}).get("category_page") or {}
+            p = (data.get("loaderData") or {}).get("category_$") or (data.get("loaderData") or {}).get(
+                "category_page"
+            ) or {}
             rows = p.get("recommendList") or []
             if rows or page > 1:
                 return p
@@ -5128,9 +5149,9 @@ def _rank_loader(rank_key: str, page: int) -> dict:
             q["page"] = str(page)
         try:
             resp = requests.get(SITE + "/rank/" + path + "?" + urlencode(q),
-                                headers={"User-Agent": UA, "Cache-Control": "no-cache",
-                                         "Accept-Language": "zh-CN,zh;q=0.9"},
-                                timeout=6)
+                headers={"User-Agent": UA, "Cache-Control": "no-cache",
+                    "Accept-Language": "zh-CN,zh;q=0.9"},
+                timeout=6)
             p = _rank_payload(resp.text)
             if p.get("rankList"):
                 _ui_cache_put(cache_name, p)
@@ -5303,7 +5324,7 @@ def _hg_group_id(sd: Any) -> str:
 def _hg_series_detail(sid: str, timeout: float = 7.0, attempts: int = 1) -> dict | None:
     try:
         payload = _data(SITE + "/detail?series_id=" + quote(str(sid), safe=""),
-                        timeout=timeout, attempts=attempts)
+            timeout=timeout, attempts=attempts)
         page = ((payload.get("loaderData") or {}).get("detail_page") or {})
         s = page.get("seriesDetail") or {}
         if isinstance(s, Mapping) and s.get("vid_list"):
@@ -5389,7 +5410,7 @@ def _hg_seasons(sid: str, sd: Mapping, budget: float = 8.0) -> list:
         try:
             with concurrent.futures.ThreadPoolExecutor(max_workers=len(need)) as ex:
                 futs = {ex.submit(_hg_probe_first, _hg_probe_kws(base, n, nm), n, base): n
-                        for n in need}
+                    for n in need}
                 for f, n in futs.items():
                     try:
                         cid = f.result(timeout=max(0.5, deadline - time.time()))
@@ -5498,8 +5519,8 @@ class Spider(_BaseSpider):
 
     def homeContent(self, filter):
         class_list = [
-            {"type_id": "rank", "type_name": "榜单"},
-            {"type_id": "all", "type_name": "真人"},
+            {"type_id": "rank", "type_name": "热播榜单"},
+            {"type_id": "all", "type_name": "真人短剧"},
             {"type_id": "comic", "type_name": "漫剧"},
             {"type_id": "ai_comic", "type_name": "AI剧"},
         ]
@@ -5527,8 +5548,8 @@ class Spider(_BaseSpider):
                 continue
             ct = _CATEGORY_TYPE.get(tid, "real-drama")
             filter_dict[tid] = [_filter_group("cat", "类型",
-                                              [("全部", "")] + (results.get(ct)
-                                                                or _SELECTOR_FALLBACK.get(ct, [])))]
+                [("全部", "")] + (results.get(ct)
+                    or _SELECTOR_FALLBACK.get(ct, [])))]
         home_list = results.get("home") or []
         return {"class": class_list, "filters": filter_dict, "list": home_list[:40]}
     def homeVideoContent(self):
@@ -5613,56 +5634,149 @@ class Spider(_BaseSpider):
 
 
     def detailContent(self, ids):
-        """破壳版单季详情：季已在列表层各占一条，这里只取当前季。
-
-        旧版详情慢的主因是 _hg_seasons 会和搜狗/联想接口探测同组兄弟季，
-        再对每一季各发一次详情请求；破壳结构下完全没必要。这里只发一次
-        站点详情 + 一次签名详情（换全量数字集号），并做 15 分钟进程缓存。
-        """
-        sid = str(ids[0] if isinstance(ids, (list, tuple)) else ids)
-        sid = sid.replace("hg-series-v1:", "")
-        s = {}
-        _ck = "detail:" + sid
-        _hit = _HG_SEASON_CACHE.get(_ck)
-        if (_hit and time.time() - float(_hit[0] or 0) < 900
-                and isinstance(_hit[1], Mapping) and _hit[1].get("vid_list")):
-            s = dict(_hit[1])
-        if not s:
+        """壳可能一次要好几个 id：逐个出卡；只传一个时行为完全不变。"""
+        id_list = list(ids) if isinstance(ids, (list, tuple)) else [ids]
+        if len(id_list) <= 1:
+            return self._detail_one(id_list[0] if id_list else "")
+        out = []
+        for one in id_list[:10]:
             try:
-                p = ((_data(SITE + "/detail?series_id=" + quote(sid, safe=""),
-                            timeout=8, attempts=1).get("loaderData") or {}).get("detail_page") or {})
+                out.extend(self._detail_one(one).get("list") or [])
             except Exception:
-                p = {}
-            s = p.get("seriesDetail") or {}
-            if s:
-                _HG_SEASON_CACHE[_ck] = (time.time(), dict(s))
+                continue
+        return {"list": out}
+
+    def _detail_one(self, one):
+        sid = str(one[0] if isinstance(one, (list, tuple)) else one)
+        sid = sid.replace("hg-series-v1:", "")
+        # 详情页偶发 20s 以上才回: 10s 两次封顶, 不让"点开一部剧"卡到 1 分钟。
+        p = (
+            (
+                _data(SITE + "/detail?series_id=" + quote(sid, safe=""), timeout=10, attempts=2).get("loaderData") or {}
+            ).get("detail_page") or {}
+        )
+        s = p.get("seriesDetail") or {}
         web_vids = s.get("vid_list") or []
-        # 官网只暴露少量 v1_ 令牌；用签名详情换回 App 全量数字分集（可播链路）。
+        # 官网目前只暴露少量 v1_... 令牌；签名详情换回 App 全量数字分集。
+        # 上游失败时 _hg_resolve_episodes 会保留官网令牌，至少不影响网页 360p。
         vids = _hg_resolve_episodes(sid, web_vids)
-        actors = [str(x.get("nickname")) for x in (s.get("celebrities") or [])
-                  if isinstance(x, dict) and x.get("nickname")]
+        actors = [
+            str(x.get("nickname")) for x in (s.get("celebrities") or []) if isinstance(x, dict) and x.get("nickname")
+        ]
         play_from = []
         play_url = []
         detail_name = str(s.get("series_name") or "")
         detail_remarks = str(s.get("episode_right_text") or "")
+        seasons = [(0, s)]
         try:
-            _no = _hg_season_no(detail_name) if detail_name else 0
+            seasons = _hg_seasons(sid, s)
         except Exception:
-            _no = 0
-        if _no and "季" not in detail_remarks and "部" not in detail_remarks:
-            detail_remarks = ("第%s季" % _hg_cn(_no)) + (" · " + detail_remarks if detail_remarks else "")
-        content = str(s.get("series_intro") or "")
-        if not vids:
-            content = (content + "\n\n[提示] 这一季在站点详情里没取到集数，换一季或稍后重试。").strip()
-        for q, line_name in _HG_QUALITY_LINES:
-            eps = "#".join(
-                "第%d集%s%s%s:%s" % (i + 1, "$", EPISODE_PREFIX, q, str(v))
-                for i, v in enumerate(vids)
-            )
-            play_from.append(line_name)
-            play_url.append(eps)
-        return {"list": [{"vod_id": sid, "vod_name": detail_name or "红果短剧", "vod_pic": str(s.get("series_cover") or ""), "vod_year": "", "vod_area": "", "vod_director": "", "vod_actor": ",".join(actors), "vod_content": content, "vod_remarks": detail_remarks, "vod_play_from": "$$$".join(play_from), "vod_play_url": "$$$".join(play_url)}]}
-
+            seasons = [(0, s)]
+        # 各季分别转换，不能沿用旧逻辑把兄弟季分集全部映射到当前 sid。
+        resolved = {str(sid): list(vids)}
+        for _no, _d in seasons:
+            _gid = str(_d.get("series_id") or (sid if _d is s else ""))
+            if not _gid or _gid in resolved:
+                continue
+            resolved[_gid] = _hg_resolve_episodes(_gid, _d.get("vid_list") or [])
+        if len(seasons) > 1:
+            # 多季按运行壳分两套输出(见 _hg_is_peekpro):
+            # - PeekPro: 季号连续倒序，当前季保留六档画质, 其余季各一档超清,
+            #   「全季连播」留一档; 线路名「季·画质」两段式可拆多季/画质。
+            # - TVBox/影视仓/OK影视: 每季只出一条超清线路, 剧集只写「集号$vid」。
+            # 不分壳时十几季的剧会到 75 条线路、JSON 近 1MB, 小壳把详情传给
+            # 播放页时会在 Parcel/Binder 环节丢集数, 表现为只显示线路、集数空白。
+            seq = sorted(seasons, key=lambda t: t[0] or 1)
+            cur = str(sid)
+            groups = []
+            used = set()
+            for i, (no, d) in enumerate(seq, 1):
+                gid = str(d.get("series_id") or (sid if d is s else ""))
+                evids = list(resolved.get(gid) or [])
+                if not evids:
+                    evids = [str(v) for v in (d.get("vid_list") or [])
+                        if _hg_valid_episode_id(v)]
+                if not evids or tuple(evids) in used:
+                    continue
+                used.add(tuple(evids))
+                # 线路只用“第N季·画质”区分，不重复塞入长剧名；
+                # 真实剧名仍保留在当前季及全季连播的分集名称中。
+                season_title = str(d.get("series_name") or "").strip()
+                label = "第%s季" % _hg_cn(no or i)
+                groups.append((gid, label, season_title, evids))
+            # 该壳顶部只读详情总标题，不随线路切换；合集不再冒用当前季剧名。
+            if len(groups) > 1:
+                base_title = _hg_base_name(detail_name) or detail_name
+                detail_name = base_title + "（合集）"
+                detail_remarks = "%d季合集" % len(groups)
+            # groups 按季号升序构建后反转为 15、14…1（新季在前），但当前点进来的
+            # 那一季必须排第一：电视/影视仓默认选中第一条线路，若当前季排在后面，
+            # 点「第五季」会默认落到第十五季。当前季置顶后其余季仍按季号倒序。
+            ordered = list(reversed(groups))
+            ordered.sort(key=lambda item: 0 if item[0] == cur else 1)
+            if _hg_is_peekpro():
+                # 当前季六档画质，其余季与全季连播保留 1080，避免所有线路都变成 4K。
+                for _gid, label, season_title, evids in ordered:
+                    is_cur = _gid == cur
+                    lines = _HG_QUALITY_LINES if is_cur else _HG_QUALITY_LINES[1:2]
+                    display_title = season_title or label
+                    for q, line_name in lines:
+                        play_from.append("%s·%s" % (label, line_name))
+                        # 每一季的分集都带本季真实剧名，避免选第二季时仍只显示当前详情季。
+                        play_url.append("#".join(
+                            "%s 第%d集$%s%s:%s" % (display_title, i + 1, EPISODE_PREFIX, q, v)
+                            for i, v in enumerate(evids)
+                        ))
+                if len(groups) > 1:
+                    all_eps = []
+                    seen_all = set()
+                    for _gid, label, season_title, evids in groups:
+                        display_title = season_title or label
+                        for i, v in enumerate(evids):
+                            if v in seen_all:
+                                continue
+                            seen_all.add(v)
+                            all_eps.append(("%s 第%d集" % (display_title, i + 1), v))
+                    q, line_name = _HG_QUALITY_LINES[1]
+                    play_from.append("全季连播·%s" % line_name)
+                    play_url.append("#".join(
+                        "%s$%s%s:%s" % (nm, EPISODE_PREFIX, q, v) for nm, v in all_eps
+                    ))
+            else:
+                # TVBox / 影视仓 / OK影视(FongMi): 每季一条 1080 线路，
+                # 剧集只写「集号$vid」，控制多季详情的传输体积。
+                line_name = _HG_QUALITY_LINES[1][1]
+                for _gid, label, season_title, evids in ordered:
+                    play_from.append("%s·%s" % (label, line_name))
+                    play_url.append("#".join(
+                        "%d$%s" % (i + 1, v) for i, v in enumerate(evids)
+                    ))
+        if not play_from:
+            # 单季: 沿用六档画质线路, 原样不动
+            for q, line_name in _HG_QUALITY_LINES:
+                eps = "#".join(
+                    "第%d集%s%s%s%s" % (i + 1, "$", EPISODE_PREFIX, q + ":", str(v))
+                    for i, v in enumerate(vids)
+                )
+                play_from.append(line_name)
+                play_url.append(eps)
+        return {
+            "list": [
+                {
+                    "vod_id": sid,
+                    "vod_name": detail_name,
+                    "vod_pic": str(s.get("series_cover") or ""),
+                    "vod_year": "",
+                    "vod_area": "",
+                    "vod_director": "",
+                    "vod_actor": ",".join(actors),
+                    "vod_content": str(s.get("series_intro") or ""),
+                    "vod_remarks": detail_remarks,
+                    "vod_play_from": "$$$".join(play_from),
+                    "vod_play_url": "$$$".join(play_url)
+                }
+            ]
+        }
     def _danmaku_payload(self, port: int, vid: str) -> dict:
         """弹幕挂载: 壳认 playerContent 结果里的 danmaku 字段(list 形态)。
         弹幕走本机流服务器 /hg_dm 路由, 接口是评论口(ladon+argus 签名),
@@ -5701,9 +5815,14 @@ class Spider(_BaseSpider):
     def playerContent(self, flag, id, vipFlags=None):
         # 从线路名（flag，如“超清/高清”）与集 token 双路解析清晰度。
         # token 已是 'hg-episode-v1:<q>:<vid>'，flag 用于旧壳只传线路名时兜底。
-        # 破壳版只暴露「超清(1080)／流畅(480)」两条线路，档位以集 token 为准。
         token_q, vid = _split_episode_token(id)
-        q = token_q if token_q in _QUALITY_LINE_NAME_TO_Q else "1080"
+        line_q = "1080"
+        for name_key, candidate_q in _QUALITY_LINE_NAME_TO_Q.items():
+            if name_key in str(flag or ""):
+                line_q = candidate_q
+                break
+        q = line_q if token_q == "1080" and str(flag) else token_q
+        q = q if q in _QUALITY_LINE_NAME_TO_Q else "1080"
         if not _hg_valid_episode_id(vid):
             return {
                 "parse": 1,
@@ -5764,7 +5883,7 @@ class Spider(_BaseSpider):
                 return None
             # 立刻后台预建会话, 播放器发第一条 Range 时通常已就绪, 不再偶发"加载失败"
             _prefetch_stream(vid, q, {_DID_KEY: params["did"],
-                                      "install_id": params["iid"]})
+                "install_id": params["iid"]})
             result = {
                 "parse": 0,
                 "jx": 0,
@@ -5970,8 +6089,8 @@ class Spider(_BaseSpider):
                         # 取流成功: 记内存日志, 不落盘
                         try:
                             _hg_stream_log(vid, wanted, _p114__V5_VM_HOST_GOOD,
-                                           (time.time() - _t0) * 1000,
-                                           len(plain) / 1048576.0, True)
+                                (time.time() - _t0) * 1000,
+                                len(plain) / 1048576.0, True)
                         except Exception:
                             pass
                         return [200, "video/mp4", plain]
@@ -5982,7 +6101,7 @@ class Spider(_BaseSpider):
             msg = "hg localProxy failed: %s" % last_err
             try:
                 _hg_stream_log(vid, user_q or "-", "-", (time.time() - _t0) * 1000,
-                               0.0, False, str(last_err))
+                    0.0, False, str(last_err))
             except Exception:
                 pass
             return [500, "text/plain; charset=utf-8", msg.encode("utf-8")]
