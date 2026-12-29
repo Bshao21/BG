@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-网盘聚合.py — 23 站聚合版 · 五免登引擎（结构参照 短剧聚合.py）
+网盘聚合.py — 22 站聚合版 · 五免登引擎（结构参照 短剧聚合.py）
 
 胶囊行 = 玩偶/木偶/多多/欧歌/二小/虎斑/快映/花卷/卡卡/即刻/指南/双星/爱盼/觅盘/趣盘/盘搜/盘搜2/盘搜3/大盘搜/皮搜/小云搜/花园
 点胶囊切换站点看分类/海报；搜索一次搜全部站，结果角标带站名。
@@ -37,7 +37,7 @@ JSON 线路写法（配置里只挂这一条聚合线路即可）：
 - fast：仅聚合模式"仅UC免登/仅夸克免登"筛选用，1=只查有无链接（快），0=逐条试播（准但慢）。
 - 夸克匿名播放自动使用本地并发代理，无需任何开关或线程参数；代理内部固定96线程，
   使用共享队列动态领块、48MiB 有界预读和慢块补拉。
-- UC 无限免登 = pc-api/file/download?pr=UCBrowser&fr=wechat 匿名直链（2026-11-27 实测恢复）。
+- UC 智能免登 = pc-api/file/download?pr=UCBrowser&fr=wechat 匿名直链（2026-11-27 实测恢复）。
 """
 
 import sys
@@ -259,7 +259,7 @@ class UCDrive:
                 break
             page += 1
 
-    # ---------- 播放链 1：匿名直链（无限） ----------
+    # ---------- 播放链 1：匿名直链（智能） ----------
     def download_url_anon(self, pwd_id, fid, fid_token):
         """UC 微信客户端匿名通道：只带 stoken + 文件 token，无 Cookie、ut 或转存。
         2026-11-27 实测：普通视频及 5GB 级视频均 API 200、媒体 206。"""
@@ -278,7 +278,7 @@ class UCDrive:
         return arr[0].get("download_url", "") or ""
 
     def play_anonymous(self, pwd_id, fid, fid_token):
-        """jar 的 q() 无限分支：裸直链 + f() 头，关键是 Referer = download_url + '\\'（CDN 回调鉴权认它）"""
+        """jar 的 q() 智能分支：裸直链 + f() 头，关键是 Referer = download_url + '\\'（CDN 回调鉴权认它）"""
         dl = self.download_url_anon(pwd_id, fid, fid_token)
         if not dl:
             return {"parse": 0, "url": "", "header": self._headers_anon()}
@@ -2571,7 +2571,7 @@ def _cache_link_title(url, name):
     if not url or not name or name.startswith("http"):
         return
     _LINK_TITLES[url] = name
-    if len(_LINK_TITLES) > 600:          # 有界：先进先出，防无限增长
+    if len(_LINK_TITLES) > 600:          # 有界：先进先出，防智能增长
         _LINK_TITLES.pop(next(iter(_LINK_TITLES)))
 
 
@@ -4520,7 +4520,7 @@ class Spider(Spider):
                 return {"parse": 0, "msg": f"移动云盘解析失败: {e}"}
         parts = play_id.rsplit("+", 4)
         try:
-            if len(parts) >= 3:  # UC：name__fid+pwd_id+fid_token —— 无限免登裸直链（同 jar 的 q() 无限分支）
+            if len(parts) >= 3:  # UC：name__fid+pwd_id+fid_token —— 智能免登裸直链（同 jar 的 q() 智能分支）
                 head, pwd_id, fid_token = parts[0], parts[1], parts[2]
                 file_name = head.split("__", 1)[0] if "__" in head else ""
                 fid = head.split("__", 1)[-1] if "__" in head else head
