@@ -4261,10 +4261,10 @@ class Spider(Spider):
         play_from, play_url = [], []
         # 集数多的线路排前面（剧情更全），线路名带集数
         for i, (cnt, urls) in enumerate(sorted(uc_lines, key=lambda x: -x[0])):
-            play_from.append(f"UC无限{cnt}集#{i + 1}")
+            play_from.append(f"UC智能{cnt}集#{i + 1}")
             play_url.append(urls)
         for i, (cnt, urls) in enumerate(sorted(quark_lines, key=lambda x: -x[0])):
-            play_from.append(f"夸克无限{cnt}集#{i + 1}")
+            play_from.append(f"夸克智能{cnt}集#{i + 1}")
             play_url.append(urls)
         for i, (cnt, urls) in enumerate(sorted(fj_lines, key=lambda x: -x[0])):
             play_from.append(f"小飞机{cnt}集#{i + 1}")
@@ -4479,7 +4479,7 @@ class Spider(Spider):
                 rst = self._quark_play(pwd_id, fid, fid_token)
                 if rst.get("url"):
                     return self._with_iso_format(rst, file_name)
-                return {"parse": 0, "msg": "夸克无限线路获取失败，请重试或换集"}
+                return {"parse": 0, "msg": "夸克智能线路获取失败，请重试或换集"}
             except Exception as e:
                 return {"parse": 0, "msg": f"夸克解析失败: {e}"}
         if play_id.startswith("F~"):
@@ -4527,7 +4527,7 @@ class Spider(Spider):
                 rst = self.uc.play_anonymous(pwd_id, fid, fid_token)
                 if rst.get("url"):
                     return self._with_iso_format(rst, file_name)
-                return {"parse": 0, "msg": "UC无限线路获取失败，请重试或换集"}
+                return {"parse": 0, "msg": "UC智能线路获取失败，请重试或换集"}
         except Exception as e:
             return {"parse": 0, "msg": f"解析失败: {e}"}
         return {"parse": 0, "msg": "无法识别的播放地址"}
